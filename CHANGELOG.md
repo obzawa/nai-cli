@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 - 2026-12-08
+
+- Images with the new V5 Full and V5 Curated Source hashes (`81E2A1BD`, `AD5A716B`) are attributed to their models.
+
 ## 0.2.0 - 2026-11-26
 
 - Precise references on V5 Full and V5 Curated, prepared in the official size buckets and keeping transparency. A reference with V5 Full Medium runs V5 Full, as in the official client. V5 takes no precise reference when inpainting.

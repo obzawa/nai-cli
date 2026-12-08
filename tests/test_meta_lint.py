@@ -95,6 +95,8 @@ def test_unsplittable_prompt_is_kept_whole():
 
 
 def test_model_from_source_follows_official_table():
+    assert meta.model_from_source("NovelAI Diffusion V5 81E2A1BD") == "nai-diffusion-5-full"
+    assert meta.model_from_source("NovelAI Diffusion V5 AD5A716B") == "nai-diffusion-5-curated"
     assert meta.model_from_source("NovelAI Diffusion V5 93F4BD30") == "nai-diffusion-5-full-medium"
     assert meta.model_from_source("NovelAI Diffusion V5 FFFFFFFF") == "nai-diffusion-5-curated"
     assert meta.model_from_source("NovelAI Diffusion V4.5 1229B44F") == "nai-diffusion-4-5-full"

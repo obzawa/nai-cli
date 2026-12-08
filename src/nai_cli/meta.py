@@ -27,8 +27,10 @@ _UC_FROM_HINT = {2: "heavy", 3: "light", 4: "human", 5: "furry", 0: "none"}
 _UC_FROM_ID = {v: k for k, v in presets.UC_PRESET_ID.items()}
 # Models are identified by the hash in Source; unlisted V5, V4.5 and V4 hashes are the Curated model of each
 _V5_SOURCES = {
+    "NovelAI Diffusion V5 81E2A1BD": "nai-diffusion-5-full",
     "NovelAI Diffusion V5 657484A5": "nai-diffusion-5-full",
     "NovelAI Diffusion V5 0ADF9AB7": "nai-diffusion-5-full",
+    "NovelAI Diffusion V5 AD5A716B": "nai-diffusion-5-curated",
     "NovelAI Diffusion V5 DB276663": "nai-diffusion-5-curated",
     "NovelAI Diffusion V5 93F4BD30": "nai-diffusion-5-full-medium",
     "NovelAI Diffusion V5 70AB5786": "nai-diffusion-5-full-medium",

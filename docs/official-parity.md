@@ -1,6 +1,6 @@
 # Official client parity
 
-nai-cli aims to send the same requests as the NovelAI web client, so that the same settings and seed produce the same image. The rules below follow build `adc9438` of the official client.
+nai-cli aims to send the same requests as the NovelAI web client, so that the same settings and seed produce the same image. The rules below follow build `b1e9e15` of the official client.
 
 Request building, image and mask processing and compositing always follow the official client. A few behaviours differ on purpose; they are listed under [Intentional differences](#intentional-differences), where defaults that change the image have a switch that restores the official behaviour.
 
@@ -17,7 +17,7 @@ Request building, image and mask processing and compositing always follow the of
 | Upscale | Multipart `POST /ai/upscale` with `{image, model: nai-diffusion-5-curated, declared_blur_sigma: 0}`. The image is not resized, and images over 3145728 pixels in area are refused. |
 | Tag suggestions | `GET /ai/generate-image/suggest-tags?model=MODEL&prompt=QUERY`, encoded with `encodeURIComponent`. V5 adds `type=animev5`, or `furryv5` in furry mode; V4.5 in furry mode asks with `model=nai-diffusion-furry-3` instead. `lang=jp` follows when more than 30% of the query, counted in UTF-16 code units, is CJK punctuation, kana, half- or full-width forms or Han characters. The query is trimmed and the pattern `[/[{}]]` is removed before sending. Japanese results are a bare list of `{jp_tag, en_tag, power}`; others are `{tags: [{tag, count, confidence}]}`. |
 | Vibe encoding | Multipart `POST /ai/encode-vibe` with `{image, information_extracted, mask, model}`, where `mask` is left out when unset. A mask is a PNG part of its own, or names the image's part when it is the same; an empty mask stays in the request with no part. Stored encodings are looked up by the mask as stored, empty or wrapped over lines. New Vibes default to strength 0.6, and to information extracted 0.7 for V4.5 Full and 1 otherwise. With several Vibes, `normalize_reference_strength_multiple` is on by default and scales strengths whose absolute values sum above 1 down to a sum of 1 before sending; turned off, they are sent as given. |
-| Model detection | Images are attributed by the hash in `Source`: `657484A5` and `0ADF9AB7` are V5 Full, `DB276663` is V5 Curated, `93F4BD30` and `70AB5786` are V5 Medium. V4 Full is `37442FCA`, `4F49EC75`, `CA4B7203`, `79F47848` and `F6302A9D`, and V4 Curated `7ABFFA2A`, `C1CCBA86` and `770A9E12`, while V4 images with `5AB81C7C` or `B5A2A797` are V4.5 Curated. Other V5 hashes count as V5 Curated, other V4.5 hashes as V4.5 Curated and other V4 hashes as V4 Curated. |
+| Model detection | Images are attributed by the hash in `Source`: `81E2A1BD`, `657484A5` and `0ADF9AB7` are V5 Full, `AD5A716B` and `DB276663` are V5 Curated, `93F4BD30` and `70AB5786` are V5 Medium. V4 Full is `37442FCA`, `4F49EC75`, `CA4B7203`, `79F47848` and `F6302A9D`, and V4 Curated `7ABFFA2A`, `C1CCBA86` and `770A9E12`, while V4 images with `5AB81C7C` or `B5A2A797` are V4.5 Curated. Other V5 hashes count as V5 Curated, other V4.5 hashes as V4.5 Curated and other V4 hashes as V4 Curated. |
 
 ## Models
 
